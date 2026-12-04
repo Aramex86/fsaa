@@ -1,0 +1,28 @@
+# FSAA — Feature-Sliced Atomic Architecture
+
+> FSD + Atomic Design with the missing decision rules: where does UI go? Five layers, strict imports, the graduation pattern.
+
+## Docs
+
+- [Overview](https://aramex86.github.io/fsaa/): what FSAA is, the three decision rules
+- [Architecture](https://aramex86.github.io/fsaa/architecture/): five layers, import rules, no organisms
+- [Graduation pattern](https://aramex86.github.io/fsaa/graduation/): when UI moves from feature to shared
+- [Comparison](https://aramex86.github.io/fsaa/comparison/): FSAA vs FSD, Atomic Design, Bulletproof React
+- [CLI](https://aramex86.github.io/fsaa/cli/): `npm create fsaa@latest`, generators
+- [AI agents](https://aramex86.github.io/fsaa/agentic/): AGENTS.md contract, drift-check, procedures
+- [Adoption](https://aramex86.github.io/fsaa/adoption/): migrating an existing codebase
+- [Worked example](https://aramex86.github.io/fsaa/example/): generic DataTable in shared, business columns in features
+- [Q&A](https://aramex86.github.io/fsaa/qa/): hard questions, straight answers
+- [Roadmap](https://aramex86.github.io/fsaa/roadmap/): what lands next
+
+## Code
+
+- [CLI + docs repo](https://github.com/Aramex86/fsaa): `npm create fsaa@latest` (create-fsaa 0.2.7)
+- [ESLint plugin](https://github.com/Aramex86/eslint-plugin-fsaa): `eslint-plugin-fsaa` 0.2.0
+- [Next.js template](https://github.com/Aramex86/fsaa-next)
+- [Vite template](https://github.com/Aramex86/fsaa-vite)
+
+## Notes
+
+- The docs site is itself built on FSAA — the architecture is inspectable without NDA.
+- Production-proven: an internal accounting tool with real daily users.
