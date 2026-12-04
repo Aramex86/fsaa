@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.7
+
+- **Generators follow the same name rule as `init`.** `fsaa g entity PayOn` used to create `src/entities/payon/` (`raw.toLowerCase()` + a kebab-only validator, so camelCase was silently mangled and `Pay On` / `pay_on` were rejected). The normalizer now lives in one shared `lib/names.mjs`, used by both `init` and `g` (entity/feature/page/legacy slice): `PayOn` → `pay-on`, `Pay On` → `pay-on`, `pay_on` → `pay-on`, with the same visible `(name normalized: ...)` notice. Unrecoverable names (`???`) still fail with one clean line.
+- **`fsaa --version` / `-v` / `version`.** Printed from `package.json` via `lib/version.mjs` (single source of truth); the help banner reads the same constant instead of a hand-written "v0.2".
+- **Download User-Agent no longer lies.** `lib/net.mjs` sent `fsaa-cli/0.1` since the first release; it now reports the real version.
+- **`run()` parses flags once.** The `init` branch re-parsed the same argv a second time; the dispatch now reuses the single `parseFlags` result.
+
 ## 0.2.6
 
 - **Windows: npx fallback now actually runs when pnpm is missing.** `spawnSync("pnpm.cmd", ..., { shell: true })` never sets `r.error` when the command is absent: cmd.exe prints `'pnpm.cmd' is not recognized` and exits 1. `init` treated that as a failed install and skipped the pinned-pnpm-through-npx fallback. Now `pnpm --version` is probed first; if it fails, the fallback runs. (fix: lib/init.mjs)
