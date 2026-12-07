@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.8
+
+- **`npm create fsaa my-app` actually works now.** The dispatch only mapped a positional name to `init` when the command was literally `init`; invoked as a create-* package the bin receives the name as argv[0], so every `npm create fsaa my-app` died with `unknown command "my-app"` — exactly the invocation the README recommends. A bare non-flag token is now treated as the app name.
+- **`npm create fsaa .` scaffolds into the current directory** (create-vite/create-next-app convention): the folder name becomes the package name, files land in `.` instead of `././`, and the final hint drops the pointless `cd`. A non-empty current directory is refused with one clean line (`.git`/`.gitignore` alone are fine); the directory is never deleted.
+- `moveDir` accepts an existing EMPTY directory (needed by `.`) while still refusing non-empty ones; `cpSync` is used there because `rename` would nest.
+
 ## 0.2.7
 
 - **Generators follow the same name rule as `init`.** `fsaa g entity PayOn` used to create `src/entities/payon/` (`raw.toLowerCase()` + a kebab-only validator, so camelCase was silently mangled and `Pay On` / `pay_on` were rejected). The normalizer now lives in one shared `lib/names.mjs`, used by both `init` and `g` (entity/feature/page/legacy slice): `PayOn` → `pay-on`, `Pay On` → `pay-on`, `pay_on` → `pay-on`, with the same visible `(name normalized: ...)` notice. Unrecoverable names (`???`) still fail with one clean line.
