@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.9
+
+- **`fsaa . --force` lays the template on top of a non-empty current directory** — create-vite's "ignore files and continue". Nothing is deleted: unrelated files stay, same-name files are replaced. Refusal (the default) now names the offending entries (`1 item: notes.txt`) instead of just a count, so it is obvious what blocks the scaffold.
+- `fetchTemplate`/`moveDir` take a `merge` option for that case; the non-empty guard still applies everywhere else.
+
 ## 0.2.8
 
 - **`npm create fsaa my-app` actually works now.** The dispatch only mapped a positional name to `init` when the command was literally `init`; invoked as a create-* package the bin receives the name as argv[0], so every `npm create fsaa my-app` died with `unknown command "my-app"` — exactly the invocation the README recommends. A bare non-flag token is now treated as the app name.
